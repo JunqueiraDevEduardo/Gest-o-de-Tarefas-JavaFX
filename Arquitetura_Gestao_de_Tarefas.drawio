@@ -20,7 +20,7 @@
           <mxGeometry height="48.627570915207585" width="39.831192660550464" x="160.3159633027523" y="222.36943344292385" as="geometry" />
         </mxCell>
         <mxCell id="Rx-OzrbgaWvv20jSdIwV-2" parent="Nszvo30gtXPRYJ9kgZcA-1" style="dashed=0;outlineConnect=0;html=1;align=center;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;shape=mxgraph.webicons.java;gradientColor=#DFDEDE;labelPerimeter=1;" value="" vertex="1">
-          <mxGeometry height="102.4" width="102.4" x="57.91999999999996" y="420" as="geometry" />
+          <mxGeometry height="102.4" width="102.4" x="58.879999999999995" y="420" as="geometry" />
         </mxCell>
         <mxCell id="Nszvo30gtXPRYJ9kgZcA-37" edge="1" parent="1" source="Nszvo30gtXPRYJ9kgZcA-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;strokeWidth=4;" target="Nszvo30gtXPRYJ9kgZcA-36">
           <mxGeometry relative="1" x="0.0025" as="geometry" />
@@ -94,6 +94,9 @@
         </mxCell>
         <mxCell id="Rx-OzrbgaWvv20jSdIwV-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;rotation=90;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;http://localhost:8088/&lt;/font&gt;&lt;/b&gt;" vertex="1">
           <mxGeometry height="30" width="200" x="585" y="566.2" as="geometry" />
+        </mxCell>
+        <mxCell id="Rx-OzrbgaWvv20jSdIwV-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0033CC;strokeWidth=3;verticalAlign=top;spacingTop=8;" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px; color: #003399;&quot;&gt;Cliente Desktop (JavaFX)&lt;/font&gt;&lt;/b&gt;&lt;hr style=&quot;border-color:#0033CC;&quot;/&gt;&lt;div style=&quot;text-align:left; font-size:13px; padding:4px 8px;&quot;&gt;• &lt;b&gt;Interface Gráfica:&lt;/b&gt; Stage, Scenes, TableView (&lt;i&gt;AppTarefas.java&lt;/i&gt;)&lt;br&gt;• &lt;b&gt;Cliente HTTP:&lt;/b&gt; &lt;i&gt;java.net.http.HttpClient&lt;/i&gt; (&lt;i&gt;Api.java&lt;/i&gt;)&lt;br&gt;• &lt;b&gt;Nota:&lt;/b&gt; Consome a API; nunca acede ao MySQL.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="262" x="20" y="640" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
