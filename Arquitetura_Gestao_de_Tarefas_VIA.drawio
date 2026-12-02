@@ -1,0 +1,124 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Arquitetura-3-Camadas" id="arch-spring-boot-3tier">
+    <mxGraphModel dx="1400" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Banner -->
+        <mxCell id="banner-fe" value="FRONTEND (CLIENTES)" style="html=1;shape=mxgraph.infographic.ribbonFrontFolded;dx=20;dy=12;notch=12;fillColor=#10739E;strokeColor=none;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=15;fontStyle=1;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="25" width="260" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="banner-be" value="BACKEND (API REST)" style="html=1;shape=mxgraph.infographic.ribbonFrontFolded;dx=20;dy=12;notch=12;fillColor=#B8251E;strokeColor=none;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=15;fontStyle=1;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="655" y="25" width="260" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="banner-db" value="DADOS (PERSISTÊNCIA)" style="html=1;shape=mxgraph.infographic.ribbonFrontFolded;dx=20;dy=12;notch=12;fillColor=#2E7D32;strokeColor=none;align=center;verticalAlign=middle;fontColor=#ffffff;fontSize=15;fontStyle=1;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="1215" y="25" width="260" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- CAMADA 1: FRONTEND -->
+        <mxCell id="camada1" value="&lt;b&gt;&lt;font style=&quot;font-size: 26px;&quot;&gt;CAMADA 1&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;(Clientes: JavaFX &amp;amp; Web App)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#0033CC;strokeWidth=4;verticalAlign=top;spacingTop=14;arcSize=5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="320" height="760" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c1-javafx" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px; color: #003399;&quot;&gt;Cliente Desktop (JavaFX)&lt;/font&gt;&lt;/b&gt;&lt;hr style=&quot;border-color:#0033CC;&quot;/&gt;&lt;div style=&quot;text-align:left; font-size:13px; padding:4px 8px;&quot;&gt;• &lt;b&gt;Interface Gráfica:&lt;/b&gt; Stage, Scenes, TableView (&lt;i&gt;AppTarefas.java&lt;/i&gt;)&lt;br&gt;• &lt;b&gt;Cliente HTTP:&lt;/b&gt; &lt;i&gt;java.net.http.HttpClient&lt;/i&gt; (&lt;i&gt;Api.java&lt;/i&gt;)&lt;br&gt;• &lt;b&gt;Nota:&lt;/b&gt; Consome a API; nunca acede ao MySQL.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0033CC;strokeWidth=3;verticalAlign=top;spacingTop=8;" vertex="1" parent="camada1">
+          <mxGeometry x="20" y="100" width="280" height="190" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c1-webapp" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px; color: #003399;&quot;&gt;Cliente Web (Web App)&lt;/font&gt;&lt;/b&gt;&lt;hr style=&quot;border-color:#0033CC;&quot;/&gt;&lt;div style=&quot;text-align:left; font-size:13px; padding:4px 8px;&quot;&gt;• &lt;b&gt;Browser:&lt;/b&gt; HTML5, CSS3 (&lt;i&gt;index.html&lt;/i&gt;)&lt;br&gt;• &lt;b&gt;Cliente HTTP:&lt;/b&gt; JavaScript &lt;i&gt;fetch()&lt;/i&gt; assíncrono&lt;br&gt;• &lt;b&gt;Testes de Carga:&lt;/b&gt; Postman (1 a 100 utilizadores virtuais)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0033CC;strokeWidth=3;verticalAlign=top;spacingTop=8;" vertex="1" parent="camada1">
+          <mxGeometry x="20" y="320" width="280" height="190" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c1-rest" value="&lt;b&gt;&lt;font style=&quot;font-size: 15px; color: #BF360C;&quot;&gt;Cliente HTTP / REST&lt;/font&gt;&lt;/b&gt;&lt;div style=&quot;font-size:13px; margin-top:6px;&quot;&gt;Envia pedidos &lt;b&gt;GET, POST, PUT, DELETE&lt;/b&gt;&lt;br&gt;Recebe e interpreta respostas em &lt;b&gt;JSON&lt;/b&gt;&lt;br&gt;Guarda Sessão / Token de Autenticação&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE0B2;strokeColor=#E65100;strokeWidth=3;verticalAlign=middle;" vertex="1" parent="camada1">
+          <mxGeometry x="20" y="545" width="280" height="125" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c1-arrow1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=3;strokeColor=#0033CC;endArrow=classic;endFill=1;" edge="1" parent="camada1" source="c1-javafx" target="c1-rest">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="10" y="195" /><mxPoint x="10" y="608" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c1-arrow2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=3;strokeColor=#0033CC;endArrow=classic;endFill=1;" edge="1" parent="camada1" source="c1-webapp" target="c1-rest">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- REDE / NGROK -->
+        <mxCell id="ngrok-cloud" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;Túnel NGROK&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;HTTPS Reverse Proxy&lt;br&gt;(untreated-unmanaged-grove.ngrok-free.dev)&lt;/font&gt;" style="image;html=1;image=img/lib/clip_art/networking/Cloud_128x128.png;verticalLabelPosition=bottom;verticalAlign=top;align=center;" vertex="1" parent="1">
+          <mxGeometry x="415" y="120" width="90" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lbl-req" value="&lt;b&gt;Pedido HTTP / HTTPS&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;GET, POST, PUT, DELETE&lt;br&gt;Header + JSON / Token&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=3;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="385" y="310" width="150" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lbl-res" value="&lt;b&gt;Resposta HTTP&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Status: 200, 201, 401, 403&lt;br&gt;Payload JSON&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=3;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="385" y="540" width="150" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-req-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=4;strokeColor=#222222;endArrow=classic;endFill=1;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="camada1" target="lbl-req">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-req-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=4;strokeColor=#222222;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.338;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="lbl-req" target="camada2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-res-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=4;strokeColor=#222222;endArrow=classic;endFill=1;exitX=0;exitY=0.64;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="camada2" target="lbl-res">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-res-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=4;strokeColor=#222222;endArrow=classic;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.64;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="lbl-res" target="camada1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- CAMADA 2: BACKEND (SPRING BOOT + API REST) -->
+        <mxCell id="camada2" value="&lt;b&gt;&lt;font style=&quot;font-size: 26px;&quot;&gt;CAMADA 2&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;BACKEND — SERVIDOR JAVA (SPRING BOOT)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F0FE;strokeColor=#D32F2F;strokeWidth=4;verticalAlign=top;spacingTop=14;arcSize=5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="90" width="450" height="760" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c2-badge" value="&lt;b&gt;Spring Boot (Tomcat Embutido — Porta 8080/8088)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#2E7D32;strokeWidth=2;fontSize=13;fontColor=#1B5E20;" vertex="1" parent="camada2">
+          <mxGeometry x="25" y="82" width="400" height="36" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c2-api" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px; color: #B71C1C;&quot;&gt;1. API REST — Controladores (@RestController)&lt;/font&gt;&lt;/b&gt;&lt;hr style=&quot;border-color:#D32F2F;&quot;/&gt;&lt;div style=&quot;text-align:left; font-size:13px; padding:4px 10px;&quot;&gt;• &lt;b&gt;Rotas HTTP &amp;amp; JSON (Jackson):&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;- &lt;code&gt;POST /api/login&lt;/code&gt; &amp;amp; &lt;code&gt;POST /api/logout&lt;/code&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;- &lt;code&gt;GET / POST / PUT / DELETE /api/tarefas&lt;/code&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;- &lt;code&gt;GET / POST /api/categorias&lt;/code&gt; &amp;amp; &lt;code&gt;/api/prioridades&lt;/code&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;- &lt;code&gt;GET / POST /api/utilizadores&lt;/code&gt; &amp;amp; &lt;code&gt;/api/tokens/verificar&lt;/code&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D32F2F;strokeWidth=3;verticalAlign=top;spacingTop=8;" vertex="1" parent="camada2">
+          <mxGeometry x="25" y="135" width="400" height="175" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c2-sec" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px; color: #B71C1C;&quot;&gt;2. Segurança &amp;amp; Lógica de Negócio (@Service)&lt;/font&gt;&lt;/b&gt;&lt;hr style=&quot;border-color:#D32F2F;&quot;/&gt;&lt;div style=&quot;text-align:left; font-size:13px; padding:4px 10px;&quot;&gt;• &lt;b&gt;Validação de Tokens:&lt;/b&gt; Verifica na tabela &lt;i&gt;tokens_autenticacao&lt;/i&gt; se &lt;code&gt;usado = false&lt;/code&gt; e &lt;code&gt;expira_em &amp;gt; agora&lt;/code&gt;.&lt;br&gt;• &lt;b&gt;Perfis e Permissões:&lt;/b&gt; &lt;i&gt;UTILIZADOR&lt;/i&gt; (só vê as suas tarefas) vs &lt;i&gt;ADMIN&lt;/i&gt; (gere utilizadores e todas as tarefas).&lt;br&gt;• &lt;b&gt;Criptografia:&lt;/b&gt; Passwords com Hash seguro (BCrypt / PBKDF2).&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D32F2F;strokeWidth=3;verticalAlign=top;spacingTop=8;" vertex="1" parent="camada2">
+          <mxGeometry x="25" y="345" width="400" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c2-dao" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px; color: #B71C1C;&quot;&gt;3. Acesso a Dados (@Repository)&lt;/font&gt;&lt;/b&gt;&lt;hr style=&quot;border-color:#D32F2F;&quot;/&gt;&lt;div style=&quot;text-align:left; font-size:13px; padding:4px 10px;&quot;&gt;• &lt;b&gt;Spring Data JPA / JDBC:&lt;/b&gt; Mapeamento ORM (Entidades Java ↔ Tabelas SQL).&lt;br&gt;• &lt;b&gt;Segurança SQL:&lt;/b&gt; &lt;i&gt;PreparedStatements&lt;/i&gt; contra SQL Injection.&lt;br&gt;• &lt;b&gt;Pool de Ligações:&lt;/b&gt; HikariCP + &lt;i&gt;mysql-connector-j&lt;/i&gt;.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D32F2F;strokeWidth=3;verticalAlign=top;spacingTop=8;" vertex="1" parent="camada2">
+          <mxGeometry x="25" y="560" width="400" height="165" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c2-arrow1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=3;strokeColor=#D32F2F;endArrow=classic;endFill=1;" edge="1" parent="camada2" source="c2-api" target="c2-sec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2-arrow2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=3;strokeColor=#D32F2F;endArrow=classic;endFill=1;" edge="1" parent="camada2" source="c2-sec" target="c2-dao">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- LIGAÇÃO CAMADA 2 -> CAMADA 3 -->
+        <mxCell id="lbl-jdbc" value="&lt;b&gt;JDBC / SQL&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Queries SQL&lt;br&gt;Porta 3306&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=3;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="695" width="110" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge-db-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=4;strokeColor=#2E7D32;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c2-dao" target="lbl-jdbc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-db-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=4;strokeColor=#2E7D32;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="lbl-jdbc" target="c3-mysql">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- CAMADA 3: BASE DE DADOS (MYSQL) -->
+        <mxCell id="camada3" value="&lt;b&gt;&lt;font style=&quot;font-size: 26px;&quot;&gt;CAMADA 3&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;PERSISTÊNCIA — BASE DE DADOS&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F8E9;strokeColor=#2E7D32;strokeWidth=4;verticalAlign=top;spacingTop=14;arcSize=5;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="90" width="400" height="760" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c3-mysql" value="&lt;b&gt;&lt;font style=&quot;font-size: 20px; color: #1B5E20;&quot;&gt;MySQL Server (ARM64)&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;&lt;i&gt;gestao_de_tarefas_base_dados&lt;/i&gt;&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;div style=&quot;text-align:left; background-color:#1E1E1E; color:#D4D4D4; font-family:Menlo, Monaco, monospace; font-size:12px; padding:12px; border-radius:6px; line-height:1.45;&quot;&gt;&lt;span style=&quot;color:#569CD6;&quot;&gt;TABLE&lt;/span&gt; &lt;span style=&quot;color:#CE9178;&quot;&gt;utilizadores&lt;/span&gt;&lt;br&gt;&amp;nbsp; PK id, username, nome, email, telefone,&lt;br&gt;&amp;nbsp; password_hash, papel, estado&lt;br&gt;&lt;br&gt;&lt;span style=&quot;color:#569CD6;&quot;&gt;TABLE&lt;/span&gt; &lt;span style=&quot;color:#CE9178;&quot;&gt;tokens_autenticacao&lt;/span&gt;&lt;br&gt;&amp;nbsp; PK id_autenticacao, FK utilizador_id,&lt;br&gt;&amp;nbsp; token, usado, criado_em, expira_em&lt;br&gt;&lt;br&gt;&lt;span style=&quot;color:#569CD6;&quot;&gt;TABLE&lt;/span&gt; &lt;span style=&quot;color:#CE9178;&quot;&gt;tarefas&lt;/span&gt;&lt;br&gt;&amp;nbsp; PK id_tarefas, FK utilizador_id,&lt;br&gt;&amp;nbsp; FK categoria_id, FK prioridade_id,&lt;br&gt;&amp;nbsp; titulo, descricao, concluida, deadline&lt;br&gt;&lt;br&gt;&lt;span style=&quot;color:#569CD6;&quot;&gt;TABLE&lt;/span&gt; &lt;span style=&quot;color:#CE9178;&quot;&gt;categorias&lt;/span&gt;&lt;br&gt;&amp;nbsp; PK id_categorias, nome, descricao&lt;br&gt;&lt;br&gt;&lt;span style=&quot;color:#569CD6;&quot;&gt;TABLE&lt;/span&gt; &lt;span style=&quot;color:#CE9178;&quot;&gt;prioridades&lt;/span&gt;&lt;br&gt;&amp;nbsp; PK id_prioridades, nome, nivel&lt;/div&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=18;fillColor=#F3E5F5;strokeColor=#2E7D32;strokeWidth=4;verticalAlign=top;spacingTop=42;" vertex="1" parent="camada3">
+          <mxGeometry x="25" y="100" width="350" height="630" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
