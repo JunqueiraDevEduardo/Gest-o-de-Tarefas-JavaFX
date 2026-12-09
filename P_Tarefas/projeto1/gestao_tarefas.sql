@@ -1,6 +1,6 @@
 -- ============================================================================
 -- Base de Dados: Gestão de Tarefas
--- Compatível com os Servlets Java (Tomcat), JavaFX e com o Modelo ER completo
+-- Compatível com Spring Boot, JavaFX e com o Modelo ER completo
 -- ============================================================================
 
 DROP DATABASE IF EXISTS gestao_de_tarefas_base_dados;
@@ -11,11 +11,6 @@ CREATE DATABASE gestao_de_tarefas_base_dados
 
 USE gestao_de_tarefas_base_dados;
 
--- 1. Utilizador da aplicação no MySQL (usado pelo Db.java)
-CREATE USER IF NOT EXISTS 'app_tarefas'@'localhost' IDENTIFIED BY 'App#2026pass';
-ALTER USER 'app_tarefas'@'localhost' IDENTIFIED BY 'App#2026pass';
-GRANT SELECT, INSERT, UPDATE, DELETE ON gestao_de_tarefas_base_dados.* TO 'app_tarefas'@'localhost';
-FLUSH PRIVILEGES;
 
 -- 2. Tabela: Utilizadores
 CREATE TABLE utilizadores (
@@ -61,11 +56,11 @@ CREATE TABLE tarefas (
     FOREIGN KEY (prioridade_id) REFERENCES prioridades(id) ON DELETE SET NULL
 );
 
--- 6. Tabela: Tokens de Autenticação
+-- 6. Tabela: Tokens de Autenticação (pronto para JWT)
 CREATE TABLE tokens_autenticacao (
     id INT AUTO_INCREMENT PRIMARY KEY,
     utilizador_id INT NOT NULL,
-    token VARCHAR(255) NOT NULL UNIQUE,
+    token VARCHAR(512) NOT NULL UNIQUE,
     usado BOOLEAN NOT NULL DEFAULT FALSE,
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     expira_em DATETIME NOT NULL,

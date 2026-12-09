@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-TarefasApiApplication<junqueira.dev.eduardo-tarefas-api>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "junqueira.dev.eduardo.tarefas_api.TarefasApiApplication",
+            "projectName": "junqueira.dev.eduardo-tarefas-api",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
